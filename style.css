@@ -1,0 +1,162 @@
+
+/* VARIABLES GENERALES DE DISEÑO */
+:root {
+    --fondo: #080d1c;
+    --tarjeta: #141d33;
+    --texto: #f3f6ff;
+    --secundario: #a8b6d1;
+    --cian: #22d3ee;
+    --violeta: #8b5cf6;
+}
+
+/* EVITAR PROBLEMAS DE DIMENSIONES */
+* {
+    box-sizing: border-box;
+}
+
+/* FONDO OSCURO */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+
+    background:
+        radial-gradient(
+            circle at top,
+            #223b71,
+            transparent 65%
+        ),
+        var(--fondo);
+}
+
+/* CENTRAR LA APLICACIÓN */
+.contenedor {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+/* TARJETA PRINCIPAL */
+.laboratorio {
+    width: 100%;
+    max-width: 520px;
+    padding: 35px 28px;
+
+    text-align: center;
+
+    background: var(--tarjeta);
+    border: 1px solid #354362;
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(34, 211, 238, 0.08);
+}
+
+/* ETIQUETA SUPERIOR */
+.etiqueta {
+    color: var(--cian);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 20px 0;
+    font-size: clamp(28px, 5vw, 38px);
+}
+
+.descripcion {
+    color: var(--secundario);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* CUADRO DE COLOR - REQUISITO DEL PROMPT 2 */
+#caja {
+    width: 300px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+
+    margin: 30px auto;
+
+    background-color: rgb(56, 189, 248);
+
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 25px rgba(34, 211, 238, 0.22);
+
+    /* TRANSICIÓN GRADUAL DE 2 SEGUNDOS */
+    transition: background-color 2s ease-in-out;
+}
+
+/* BOTÓN NEÓN */
+#botonColor {
+    width: 100%;
+    max-width: 300px;
+
+    padding: 17px 25px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        120deg,
+        var(--cian),
+        var(--violeta)
+    );
+
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(139, 92, 246, 0.3);
+
+    transition: transform 0.2s;
+}
+
+#botonColor:hover {
+    transform: translateY(-3px);
+}
+
+#botonColor:active {
+    transform: scale(0.97);
+}
+
+#botonColor:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+/* TEXTO DEL RESULTADO */
+#resultado {
+    margin-top: 25px;
+    color: var(--cian);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.tecnologias {
+    margin-top: 30px;
+    color: var(--secundario);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ADAPTACIÓN PARA PANTALLAS PEQUEÑAS */
+@media (max-width: 480px) {
+    .contenedor {
+        padding: 16px;
+    }
+
+    .laboratorio {
+        padding: 28px 18px;
+    }
+}
